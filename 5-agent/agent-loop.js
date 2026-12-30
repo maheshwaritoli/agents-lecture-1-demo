@@ -17,7 +17,7 @@ export async function runAgent(messages, tools, callModel = callLLM) {
 
   const MAX_STEPS = 5;
 
-  for (let step = 0; step < MAX_STEPS; step++) {
+  for (let step = 1; step <= MAX_STEPS; step++) {
     // Ask the model.
     const reply = await callModel(messages, definitions);
     messages.push(reply);
@@ -43,5 +43,5 @@ export async function runAgent(messages, tools, callModel = callLLM) {
     messages.push({ role: "tool", tool_call_id: toolCall.id, content: result });
   }
 
-  return "Stopped: reached MAX_STEPS (5) without a final answer.";
+  return "Error: reached MAX_STEPS (5) without a final answer.";
 }
